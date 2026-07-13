@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặc Quyền Thượng Lưu | Laniere de Lan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #D4AF37; 
+            --gold-dark: #AA7C11;
+            --gold-bright: #FFE082;
+            --red: #8B0000;
+            --red-bright: #B30000;
+            --bg-dark: #0a0a0a; 
+            --bg-block: #121212; 
+            --text-dark: #111111;
+            --text-light: #ffffff; 
+            --text-muted: #e0e0e0;
+            --text-footer-muted: #a5a5a5;
+            --border-color: rgba(214, 175, 55, 0.15);
+            --header-bg: #000000;
+        }
+
+        /* Thừa hưởng thuộc tính chế độ Sáng (Light Mode) */
+        [data-theme="light"] {
+            --bg-dark: #f9f9f9;
+            --bg-block: #ffffff;
+            --text-light: #111111;
+            --text-muted: #333333;
+            --text-footer-muted: #555555;
+            --border-color: rgba(170, 124, 17, 0.3);
+            --header-bg: #ffffff;
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Cormorant Garamond', serif; 
+        }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            cursor: none; 
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        
+        a, button, input, select { 
+            cursor: none !important; 
+        }
+        
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            padding: 25px 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: var(--header-bg); 
+            border-bottom: 2px solid var(--gold); 
+            flex-wrap: nowrap;
+            transition: background-color 0.4s ease;
+        }
+        
+        .logo { 
+            font-size: 26px; 
+            font-weight: 700; 
+            letter-spacing: 4px; 
+            color: var(--text-light); 
+            text-decoration: none; 
+            text-transform: uppercase; 
+            flex-shrink: 0;
+        }
+        
+        .logo span { 
+            color: var(--gold); 
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        
+        nav a { 
+            color: var(--text-light); 
+            text-decoration: none; 
+            margin-left: 25px; 
+            font-size: 18px; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active { 
+            color: var(--gold); 
+        }
+
+        /* Khung điều khiển bên phải bao gồm icon sáng tối và giỏ hàng */
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-buttons a { 
+            margin-left: 10px; 
+            border: 2px solid var(--gold); 
+            padding: 8px 22px; 
+            color: var(--text-light); 
+            font-weight: 700;
+            text-decoration: none; 
+            transition: 0.3s; 
+            background: transparent;
+        }
+
+        .auth-buttons a:hover { 
+            background: var(--gold); 
+            color: #000000 !important; 
+        }
+
+        /* ICON SÁNG TỐI */
+        .theme-toggle-btn, .cart-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: color 0.3s, background-color 0.3s;
+            position: relative;
+        }
+
+        .theme-toggle-btn:hover, .cart-toggle-btn:hover {
+            color: var(--gold);
+            background: rgba(214, 175, 55, 0.1);
+        }
+
+        /* Badge số lượng giỏ hàng */
+        .cart-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: var(--gold);
+            color: #000000;
+            font-size: 11px;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 180px auto 100px; 
+            padding: 0 20px; 
+        }
+        
+        .title { 
+            text-align: center; 
+            font-size: 46px; 
+            letter-spacing: 5px; 
+            text-transform: uppercase; 
+            margin-bottom: 60px; 
+            font-weight: 700; 
+            color: var(--text-light);
+            text-shadow: 0 2px 10px rgba(214, 175, 55, 0.2);
+        }
+        
+        .promo-block { 
+            background: var(--bg-block); 
+            padding: 50px; 
+            margin-bottom: 40px; 
+            text-align: center; 
+            border: 1px solid var(--border-color);
+            border-left: 5px solid var(--gold); 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="light"] .promo-block {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .promo-block:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 45px rgba(214, 175, 55, 0.15);
+        }
+        
+        .promo-tag { 
+            color: var(--gold); 
+            font-size: 16px; 
+            font-weight: 700; 
+            letter-spacing: 3px; 
+            text-transform: uppercase; 
+            margin-bottom: 15px; 
+        }
+        
+        .promo-title { 
+            font-size: 32px; 
+            font-weight: 700; 
+            letter-spacing: 1px; 
+            color: var(--text-light);
+            margin-bottom: 20px; 
+        }
+        
+        .promo-desc { 
+            font-size: 20px; 
+            font-weight: 500; 
+            color: var(--text-muted); 
+            line-height: 1.8; 
+            margin-bottom: 35px; 
+        }
+        
+        .btn-claim { 
+            background: transparent; 
+            border: 2px solid var(--gold); 
+            color: var(--text-light); 
+            padding: 14px 40px; 
+            font-size: 14px;
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            transition: 0.3s; 
+        }
+        
+        .btn-claim:hover { 
+            background: var(--gold); 
+            color: #000000 !important; 
+        }
+
+        /* ===== CHAT WIDGET CSS ===== */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .chat-trigger {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 2px solid var(--gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            transition: all 0.3s;
+        }
+
+        .chat-trigger:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 400px;
+            height: 520px;
+            background: #111111;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        [data-theme="light"] .chat-box {
+            background: #f5f1e8;
+        }
+
+        .chat-box.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--red), #550000);
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .chat-close {
+            color: var(--gold-bright);
+            font-size: 26px;
+            font-weight: 700;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chat-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #161616;
+        }
+
+        [data-theme="light"] .chat-messages {
+            background: #f5f1e8;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 14px 18px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            border-radius: 4px;
+        }
+
+        .msg.bot {
+            background: #262626;
+            color: #ffffff;
+            align-self: flex-start;
+            border-left: 4px solid var(--gold);
+        }
+
+        [data-theme="light"] .msg.bot {
+            background: #e0dcd0;
+            color: #1a1a1a;
+        }
+
+        .msg.user {
+            background: var(--gold);
+            color: #000000;
+            align-self: flex-end;
+            font-weight: 700;
+        }
+
+        .chat-suggestions {
+            padding: 12px 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #111111;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        [data-theme="light"] .chat-suggestions {
+            background: #f5f1e8;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .suggest-btn {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            font-weight: 700;
+            padding: 8px 14px;
+            font-size: 14px;
+            transition: all 0.2s;
+            border-radius: 4px;
+        }
+
+        [data-theme="light"] .suggest-btn {
+            color: #b8860b;
+        }
+
+        .suggest-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            display: flex;
+            background: #111111;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        [data-theme="light"] .chat-input-area {
+            background: #f5f1e8;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        [data-theme="light"] .chat-input-area input {
+            color: #1a1a1a;
+        }
+
+        .chat-input-area input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .chat-input-area button {
+            background: transparent;
+            border: none;
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 17px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .chat-input-area button:hover {
+            color: var(--gold);
+        }
+
+        .custom-cursor {
+            width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        .custom-cursor-glow {
+            width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+            transition: all 0.08s ease-out;
+        }
+
+        /* --- HỆ THỐNG GIAO DIỆN GIỎ HÀNG SIDEBAR BÊN PHẢI --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100%;
+            background: #0d0d0d;
+            border-left: 2px solid var(--gold);
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            transition: right 0.4s cubic-bezier(0.05, 0.74, 0.2, 1);
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            color: #ffffff;
+        }
+
+        [data-theme="light"] .cart-sidebar {
+            background: #ffffff;
+            color: #111111;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h2 {
+            font-size: 24px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .close-cart-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        [data-theme="light"] .cart-item {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .item-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .item-info p {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .remove-item-btn {
+            background: transparent;
+            border: none;
+            color: #ff4444;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--gold);
+            padding-top: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #000000 !important;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #ffffff;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        [data-theme="light"] .checkout-btn:hover {
+            background: #000000;
+            color: #ffffff !important;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1999;
+            display: none;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        footer { 
+            background: #050505; 
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold); 
+            position: relative;
+            z-index: 10;
+        }
+
+        [data-theme="light"] footer {
+            background: #eaeaea;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+            text-align: left;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        
+        .footer-column ul li a {
+            color: var(--text-footer-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover { color: var(--gold); }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-footer-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Thừa hưởng CSS Logo độc bản cũ */
+        .luxury-logo-wrapper { display: inline-block; }
+        .luxury-logo { display: flex; align-items: center; gap: 16px; text-decoration: none; background: transparent; padding: 5px 10px; position: relative; overflow: hidden; }
+        .logo-emblem { width: 48px; height: 48px; transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .logo-text { display: flex; flex-direction: column; justify-content: center; }
+        .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 700; letter-spacing: 4px; color: var(--text-light); line-height: 1.1; text-transform: uppercase; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9); }
+        .brand-name .gold { color: #D4AF37; font-weight: 700; transition: color 0.3s ease; }
+        .brand-sub { font-family: 'Montserrat', sans-serif; font-size: 8px; letter-spacing: 3.8px; color: var(--text-footer-muted); margin-top: 5px; text-transform: uppercase; font-weight: 700; }
+        .luxury-logo:hover .logo-emblem { transform: scale(1.08) rotate(3deg); }
+        .luxury-logo:hover .brand-name .gold { color: #FFE082; text-shadow: 0 0 12px rgba(255, 224, 130, 0.6); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
+            nav { order: 3; width: 100%; justify-content: center; flex-wrap: wrap; gap: 5px; }
+            nav a { margin-left: 0; font-size: 14px; padding: 5px 8px; }
+            .header-controls { order: 2; }
+            .container { margin-top: 200px; }
+            .title { font-size: 32px; }
+            .promo-block { padding: 30px 20px; }
+            .promo-title { font-size: 24px; }
+            .promo-desc { font-size: 17px; }
+            .chat-trigger { width: 55px; height: 55px; font-size: 22px; }
+            .chat-box { bottom: 90px; right: 10px; left: 10px; width: auto; height: 450px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="luxury-logo-wrapper">
+            <a href="index.html" class="luxury-logo">
+                <svg class="logo-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,5 L85,25 L85,55 C85,75 50,95 50,95 C50,95 15,75 15,55 L15,25 Z" fill="none" stroke="#D4AF37" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M25,35 L45,45 L50,30 L55,45 L75,35 L50,65 Z" fill="url(#goldGradientRich)" />
+                    <path d="M46,40 L46,55 L56,55" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="goldGradientRich" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF59D" />
+                            <stop offset="50%" stop-color="#D4AF37" />
+                            <stop offset="100%" stop-color="#AA7C11" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="brand-name">LANIERE DE <span class="gold">LAN</span></span>
+                    <span class="brand-sub">HAUTE COUTURE AUTOMOTIVE</span>
+                </div>
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="gioithieu.html">Giới Thiệu</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="khuyenmai.html" class="active">Khuyến Mãi</a>
+            <a href="danhgia.html">Đánh Giá</a>
+            <a href="lienhe.html">Liên Hệ</a>
+        </nav>
+        
+        <!-- Khung chức năng nâng cấp mới -->
+        <div class="header-controls">
+            <!-- Nút Thay Đổi Giao Diện Sáng / Tối -->
+            <button class="theme-toggle-btn" id="theme-toggle" title="Chuyển chế độ sáng/tối">
+                <svg id="theme-icon" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+                </svg>
+            </button>
+
+            <!-- Nút Mở Giỏ Hàng Thượng Lưu -->
+            <button class="cart-toggle-btn" id="open-cart-btn" title="Giỏ hàng kiệt tác">
+                <svg width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                </svg>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+
+            <div class="auth-buttons" id="auth-section">
+                <a href="dangnhap.html">Đăng Nhập</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="title">Đặc Quyền Chủ Sở Hữu</h1>
+
+        <div class="promo-block">
+            <p class="promo-tag">Đặc Quyền Tuyệt Đối trong Tháng</p>
+            <h2 class="promo-title">Gói Cá Nhân Hóa Bespoke trị giá 500.000.000 VND</h2>
+            <p class="promo-desc">Dành riêng cho 3 quý chủ nhân đầu tiên đặt mua dòng Laniere V12 trong tuần này. Tự do lựa chọn phối màu nội thất da cá sấu thượng hạng và khắc tên độc bản bằng vàng 24K tại khoang lái.</p>
+            <button class="btn-claim" onclick="alert('Đã ghi nhận mã ưu tiên Bespoke của Quý khách!')">Nhận Đặc Quyền Private</button>
+        </div>
+
+        <div class="promo-block">
+            <p class="promo-tag">Đặc Quyền Tài Trợ Thượng Lưu</p>
+            <h2 class="promo-title">Tặng Vé VIP Tham Dự Tuần Lễ Siêu Xe Monaco</h2>
+            <p class="promo-desc">Bao gồm toàn bộ chi phí vé máy bay hạng nhất và phòng Tổng thống tại khách sạn de Paris Monte-Carlo dành cho chủ nhân sở hữu Laniere Revuelto sớm nhất.</p>
+            <button class="btn-claim" onclick="alert('Lời mời sẽ được gửi chuyển phát nhanh bằng hộp gỗ nhung tới địa chỉ của Quý khách.')">Đăng Ký Suất Mời VIP</button>
+        </div>
+    </div>
+
+    <!-- ===== CHAT WIDGET ===== -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChat()">⚜️</div>
+
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <h4>Laniere Concierge</h4>
+                <button class="chat-close" onclick="toggleChat()">×</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">Xin chào Quý khách. Tôi là Trợ lý số Laniere. Tôi có thể hỗ trợ gì cho hành trình trải nghiệm của Quý khách hôm nay?</div>
+            </div>
+
+            <div class="chat-suggestions">
+                <button class="suggest-btn" onclick="askPreset('Tư vấn ưu đãi hiện tại')">Ưu đãi hiện tại</button>
+                <button class="suggest-btn" onclick="askPreset('Đăng ký lái thử')">Đăng ký lái thử</button>
+                <button class="suggest-btn" onclick="askPreset('Tìm hiểu về Bespoke')">Bespoke</button>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Nhập lời nhắn của quý khách..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button onclick="sendMessage()">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HỢP PHẦN SIDEBAR GIỎ HÀNG ẨN -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Kiệt tác của bạn</h2>
+            <button class="close-cart-btn" id="close-cart-btn">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cart-items-container">
+            <!-- Các sản phẩm được đồng bộ hiển thị tại đây -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Tổng giá trị:</span>
+                <span id="cart-total-price">0 VND</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Thanh Toán Đặt Cọc (10%)</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Thương Hiệu</h3>
+                <ul>
+                    <li><a href="gioithieu.html">Lịch sử độc bản</a></li>
+                    <li><a href="#">Triết lý thiết kế</a></li>
+                    <li><a href="#">Đội ngũ nghệ nhân</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kiệt Tác</h3>
+                <ul>
+                    <li><a href="sanpham.html">Siêu xe thể thao</a></li>
+                    <li><a href="sanpham.html">Bộ sưu tập Bespoke</a></li>
+                    <li><a href="sanpham.html">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dịch Vụ</h3>
+                <ul>
+                    <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                    <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                    <li><a href="lienhe.html">Đăng ký lái thử</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kết Nối</h3>
+                <ul>
+                    <li><a href="tel:1800LANIERE">Hotline: 0908344840 LANIERE</a></li>
+                    <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                    <li><a href="#">Đại sứ thương hiệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. Thiết kế tối giản, tương phản cao cấp.</p>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <script>
+        // ============================================
+        // 1. QUẢN LÝ GIAO DIỆN SÁNG/TỐI
+        // ============================================
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            if (theme === 'light') {
+                icon.innerHTML = `<path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>`;
+            } else {
+                icon.innerHTML = `<path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>`;
+            }
+        }
+
+        // ============================================
+        // 2. QUẢN LÝ ĐĂNG NHẬP
+        // ============================================
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if(user) {
+                document.getElementById("auth-section").innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-weight: 700;">Chào, ${user.name}</span>
+                    <a href="#" onclick="localStorage.removeItem('currentUser');location.reload();">Đăng Xuất</a>
+                `;
+            }
+            
+            // Đồng bộ giỏ hàng
+            updateCartUI();
+            registerCursorHover();
+        });
+
+        // ============================================
+        // 3. CHỨC NĂNG GIỎ HÀNG
+        // ============================================
+        let cart = JSON.parse(localStorage.getItem('luxuryCart')) || [];
+
+        function updateCartUI() {
+            const cartCountElement = document.getElementById('cart-count');
+            const cartContainer = document.getElementById('cart-items-container');
+            const cartTotalElement = document.getElementById('cart-total-price');
+
+            cartCountElement.textContent = cart.length;
+
+            if(cart.length === 0) {
+                cartContainer.innerHTML = `<p style="text-align: center; color: #888; padding: 40px 0; font-style: italic;">Bộ sưu tập trống</p>`;
+                cartTotalElement.textContent = "0 VND";
+                return;
+            }
+
+            let htmlHTML = "";
+            let totalPrice = 0;
+
+            cart.forEach((item, index) => {
+                totalPrice += item.price;
+                htmlHTML += `
+                    <div class="cart-item">
+                        <div class="item-info">
+                            <h4>${item.name}</h4>
+                            <p>${new Intl.NumberFormat('vi-VN').format(item.price)} VND</p>
+                        </div>
+                        <button class="remove-item-btn" onclick="removeItemFromLuxuryCart(${index})">Xóa</button>
+                    </div>
+                `;
+            });
+
+            cartContainer.innerHTML = htmlHTML;
+            cartTotalElement.textContent = `${new Intl.NumberFormat('vi-VN').format(totalPrice)} VND`;
+            registerCursorHover();
+        }
+
+        window.removeItemFromLuxuryCart = function(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('luxuryCart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        // ============================================
+        // 4. ĐÓNG/MỞ SIDEBAR GIỎ HÀNG
+        // ============================================
+        function closeCart() {
+            document.getElementById('cart-sidebar').classList.remove('active');
+            document.getElementById('cart-overlay').classList.remove('active');
+        }
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => {
+            document.getElementById('cart-sidebar').classList.add('active');
+            document.getElementById('cart-overlay').classList.add('active');
+        });
+
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        document.getElementById('cart-overlay').addEventListener('click', closeCart);
+
+        // ============================================
+        // 5. THANH TOÁN ĐẶT CỌC
+        // ============================================
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert("Bộ sưu tập của bạn đang trống. Vui lòng chọn một kiệt tác tại trang Sản Phẩm trước khi đặt cọc!");
+                return;
+            }
+
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            let deposit = total * 0.1;
+
+            let confirmCheckout = confirm(
+                `XÁC NHẬN ĐẶC QUYỀN SỞ HỮU\n\n` +
+                `Bạn đang thực hiện thủ tục đặt cọc cho ${cart.length} kiệt tác siêu xe.\n` +
+                `Tổng giá trị sản phẩm: ${new Intl.NumberFormat('vi-VN').format(total)} VND\n` +
+                `Số tiền đặt cọc tối thiểu (10%): ${new Intl.NumberFormat('vi-VN').format(deposit)} VND\n\n` +
+                `Nhấn OK để chuyển tới cổng thanh toán bảo mật của Laniere de Lan.`
+            );
+
+            if (confirmCheckout) {
+                alert("Yêu cầu đặt cọc thành công! Hệ thống đang kết nối với đại lý Laniere de Lan gần nhất để hoàn tất hợp đồng Bespoke của bạn.");
+                cart = [];
+                localStorage.setItem('luxuryCart', JSON.stringify(cart));
+                updateCartUI();
+                closeCart();
+            }
+        });
+
+        // ============================================
+        // 6. CHAT WIDGET FUNCTIONS
+        // ============================================
+        function toggleChat() {
+            document.getElementById('chatBox').classList.toggle('open');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMsg(text, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                let reply = "Cảm ơn Quý khách. Chuyên viên tư vấn cấp cao của Laniere de Lan sẽ liên hệ lại ngay qua số điện thoại hoặc email đăng ký trong vòng 5 phút.";
+                const lowerText = text.toLowerCase();
+                if (lowerText.includes('ưu đãi') || lowerText.includes('khuyến mãi') || lowerText.includes('giảm giá')) {
+                    reply = "Laniere de Lan hiện đang có các chương trình đặc quyền: Gói Bespoke trị giá 500 triệu VND cho khách đặt V12, và Vé VIP Tuần lễ Siêu xe Monaco cho chủ nhân Revuelto. Quý khách có thể xem chi tiết trên trang này!";
+                } else if (lowerText.includes('bespoke') || lowerText.includes('đặt hàng') || lowerText.includes('cá nhân')) {
+                    reply = "Dịch vụ Bespoke của Laniere de Lan cho phép Quý khách tùy chỉnh mọi chi tiết từ màu sơn, nội thất đến cấu hình động cơ. Hãy để lại thông tin để chuyên viên tư vấn chi tiết.";
+                } else if (lowerText.includes('lịch') || lowerText.includes('lái thử') || lowerText.includes('trải nghiệm')) {
+                    reply = "Quý khách vui lòng để lại số điện thoại và thời gian mong muốn. Chúng tôi sẽ sắp xếp lịch lái thử trải nghiệm tại Showroom Laniere gần nhất.";
+                } else if (lowerText.includes('giá') || lowerText.includes('báo giá')) {
+                    reply = "Giá các dòng xe Laniere de Lan dao động từ 29 tỷ đến 85 tỷ VND tùy theo phiên bản và tùy chọn Bespoke. Quý khách có thể tham khảo bảng giá tại trang 'Sản Phẩm'.";
+                }
+                appendMsg(reply, 'bot');
+            }, 1000);
+        }
+
+        function askPreset(presetText) {
+            appendMsg(presetText, 'user');
+            setTimeout(() => {
+                let reply = "Yêu cầu '" + presetText + "' của Quý khách đã được tiếp nhận ưu tiên. Hệ thống đang kết nối tới Giám đốc phòng Trải nghiệm khách hàng.";
+                if (presetText.includes('Bespoke')) {
+                    reply = "Dịch vụ Bespoke của Laniere de Lan là đặc quyền tối thượng. Quý khách sẽ được làm việc trực tiếp với đội ngũ thiết kế để tạo ra kiệt tác của riêng mình. Chuyên viên sẽ liên hệ trong ít phút.";
+                } else if (presetText.includes('lái thử')) {
+                    reply = "Đăng ký lái thử thành công! Chuyên viên Laniere sẽ gọi lại trong vòng 30 phút để xác nhận lịch hẹn tại Showroom gần nhất.";
+                } else if (presetText.includes('ưu đãi')) {
+                    reply = "Các chương trình ưu đãi hiện tại: Gói Bespoke 500 triệu VND cho V12, Vé VIP Monaco cho Revuelto, và ưu đãi đặt cọc chỉ 10% giá trị xe. Hãy để lại thông tin để được tư vấn chi tiết!";
+                }
+                appendMsg(reply, 'bot');
+            }, 800);
+        }
+
+        function appendMsg(text, sender) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.innerText = text;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ============================================
+        // 7. CUSTOM CURSOR
+        // ============================================
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        function registerCursorHover() {
+            document.querySelectorAll('a, button, select, .promo-block, .remove-item-btn, .suggest-btn, .chat-trigger, .chat-close, .btn-claim').forEach(item => {
+                item.removeEventListener('mouseenter', mouseEnterGlow);
+                item.removeEventListener('mouseleave', mouseLeaveGlow);
+                
+                item.addEventListener('mouseenter', mouseEnterGlow);
+                item.addEventListener('mouseleave', mouseLeaveGlow);
+            });
+        }
+
+        function mouseEnterGlow() {
+            cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+            glow.style.background = 'rgba(214, 175, 55, 0.2)';
+        }
+
+        function mouseLeaveGlow() {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            glow.style.background = 'transparent';
+        }
+
+        // ============================================
+        // 8. CHAT KEYBOARD SHORTCUT
+        // ============================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('chatBox').classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

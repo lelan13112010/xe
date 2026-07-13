@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laniere de Lan | The Art of Luxury</title>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #FFE082;
+            --red: #8B0000;
+            --red-bright: #B30000;
+            --bg-dark: #0a0a0a;
+            --bg-card: #161616;
+            --text-light: #ffffff;
+            --text-muted: #cccccc;
+        }
+
+        body.light-mode {
+            --bg-dark: #f5f1e8;
+            --bg-card: #ffffff;
+            --text-light: #1a1a1a;
+            --text-muted: #555555;
+            --red: #8B0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            body,
+            a,
+            button,
+            input,
+            textarea,
+            select,
+            .suggest-btn,
+            .chat-trigger,
+            .icon-btn,
+            .cart-item-remove,
+            .cart-drawer-close {
+                cursor: none !important;
+            }
+        }
+
+        /* ===== HEADER CHÍNH ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 15px;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.4));
+            transition: all 0.5s ease;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        body.light-mode header {
+            background: linear-gradient(to bottom, rgba(245,241,232,0.95), rgba(245,241,232,0.4));
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            padding: 12px 40px;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+        }
+
+        body.light-mode header.scrolled {
+            background: rgba(245, 241, 232, 0.98);
+        }
+
+        /* Logo */
+        .luxury-logo-wrapper {
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .luxury-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            background: transparent;
+            padding: 3px 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-emblem {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--text-light);
+            line-height: 1.1;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+            transition: color 0.4s;
+        }
+
+        body.light-mode .brand-name { text-shadow: none; }
+
+        .brand-name .gold {
+            color: #D4AF37;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .brand-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6.5px;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            transition: color 0.4s;
+        }
+
+        .luxury-logo:hover .logo-emblem {
+            transform: scale(1.08) rotate(3deg);
+        }
+
+        .luxury-logo:hover .brand-name .gold {
+            color: #FFE082;
+            text-shadow: 0 0 12px rgba(255, 224, 130, 0.6);
+        }
+
+        .luxury-logo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+        }
+
+        .luxury-logo:hover::before {
+            left: 150%;
+            transition: left 0.7s ease-in-out;
+        }
+
+        /* Navigation - Menu giữa */
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 3px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 6px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.9);
+            transition: all 0.3s;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        body.light-mode nav a { text-shadow: none; }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 70%;
+        }
+
+        nav a:hover, nav a.active { color: var(--gold-bright); }
+
+        body.light-mode nav a:hover, body.light-mode nav a.active { color: #b8860b; }
+
+        /* Header Actions - Icon bên phải */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        body.light-mode .icon-btn {
+            background: rgba(255,255,255,0.6);
+            color: #b8860b;
+        }
+
+        .icon-btn:hover {
+            background: var(--gold);
+            color: #000;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .icon-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            background: var(--red-bright);
+            color: #fff;
+            border-radius: 50%;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--gold);
+        }
+
+        .theme-toggle .sun { display: none; }
+        .theme-toggle .moon { display: block; }
+        body.light-mode .theme-toggle .sun { display: block; }
+        body.light-mode .theme-toggle .moon { display: none; }
+
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .auth-buttons a {
+            border: 2px solid var(--gold);
+            padding: 5px 16px;
+            font-weight: 700;
+            font-size: 13px;
+            background: rgba(0,0,0,0.6);
+            transition: all 0.3s;
+            color: var(--text-light);
+            text-decoration: none;
+            white-space: nowrap;
+            border-radius: 2px;
+        }
+
+        body.light-mode .auth-buttons a {
+            background: rgba(255,255,255,0.6);
+        }
+
+        .auth-buttons a:hover {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1100px) {
+            header {
+                padding: 12px 20px;
+                gap: 10px;
+            }
+
+            nav a {
+                padding: 5px 10px;
+                font-size: 13px;
+                letter-spacing: 1px;
+            }
+
+            .brand-name {
+                font-size: 17px;
+                letter-spacing: 2px;
+            }
+
+            .brand-sub {
+                font-size: 5.5px;
+                letter-spacing: 2.5px;
+            }
+
+            .logo-emblem {
+                width: 34px;
+                height: 34px;
+            }
+
+            .icon-btn {
+                width: 34px;
+                height: 34px;
+            }
+
+            .icon-btn svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .auth-buttons a {
+                padding: 4px 12px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 15px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 2px;
+                margin-top: 5px;
+                border-top: 1px solid rgba(212, 175, 55, 0.15);
+                padding-top: 8px;
+            }
+
+            nav a {
+                padding: 4px 8px;
+                font-size: 11px;
+                letter-spacing: 0.5px;
+            }
+
+            .header-actions {
+                order: 2;
+                gap: 8px;
+            }
+
+            .auth-buttons {
+                order: 4;
+                width: 100%;
+                justify-content: center;
+                margin-top: 3px;
+            }
+
+            .luxury-logo {
+                gap: 8px;
+                padding: 2px 5px;
+            }
+
+            .brand-name {
+                font-size: 14px;
+                letter-spacing: 1.5px;
+            }
+
+            .brand-sub {
+                font-size: 5px;
+                letter-spacing: 2px;
+            }
+
+            .logo-emblem {
+                width: 28px;
+                height: 28px;
+            }
+
+            .icon-btn {
+                width: 30px;
+                height: 30px;
+                border-width: 1.5px;
+            }
+
+            .icon-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .auth-buttons a {
+                padding: 3px 10px;
+                font-size: 11px;
+                border-width: 1.5px;
+            }
+
+            .cart-count {
+                min-width: 14px;
+                height: 14px;
+                font-size: 8px;
+                top: -4px;
+                right: -4px;
+            }
+        }
+
+        /* ===== PHẦN CÒN LẠI CỦA CSS ===== */
+        /* Các phần CSS khác giữ nguyên */
+        .hero {
+            position: relative;
+            z-index: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(60%);
+            opacity: 0;
+            transition: opacity 1.4s ease;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: var(--gold-bright);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .btn-luxury {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid var(--gold);
+            background-color: var(--red);
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-luxury:hover {
+            background-color: var(--red-bright);
+            border-color: #ffffff;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .intro-section {
+            padding: 120px 10%;
+            text-align: center;
+        }
+
+        .intro-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .intro-section p {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.8;
+            color: var(--text-light);
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .brand-story-section {
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(214, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-story-section::before {
+            content: "L";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 500px;
+            color: rgba(214, 175, 55, 0.02);
+            font-weight: 700;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .story-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .story-title {
+            font-size: 42px;
+            letter-spacing: 4px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 45px;
+        }
+
+        .story-divider {
+            width: 60px;
+            height: 1px;
+            background: #D4AF37;
+            margin: 0 auto 45px;
+            position: relative;
+        }
+
+        .story-divider::after {
+            content: "◆";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #D4AF37;
+            font-size: 10px;
+            background: var(--bg-dark);
+            padding: 0 6px;
+        }
+
+        .story-content p {
+            font-size: 20px;
+            line-height: 1.9;
+            color: var(--text-muted);
+            text-align: justify;
+            margin-bottom: 25px;
+            text-indent: 30px;
+        }
+
+        .story-highlight {
+            font-size: 24px;
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 5px;
+            letter-spacing: 1px;
+            text-align: center !important;
+            text-indent: 0 !important;
+        }
+
+        .counter-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)),
+                        url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(214, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(214, 175, 55, 0.3);
+        }
+
+        .counter-container {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .counter-item {
+            flex: 1;
+        }
+
+        .counter-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: #D4AF37;
+            text-shadow: 0 0 20px rgba(214, 175, 55, 0.3);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .counter-label {
+            font-size: 18px;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .chat-trigger {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--red);
+            border: 2px solid var(--gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            transition: all 0.3s;
+        }
+
+        .chat-trigger:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 400px;
+            height: 520px;
+            background: #111111;
+            border: 2px solid var(--gold);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .chat-box.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--red), #550000);
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .chat-close {
+            color: var(--gold-bright);
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #161616;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 14px 18px;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+            border-radius: 4px;
+        }
+
+        .msg.bot {
+            background: #262626;
+            color: #ffffff;
+            align-self: flex-start;
+            border-left: 4px solid var(--gold);
+        }
+
+        .msg.user {
+            background: var(--gold);
+            color: #000000;
+            align-self: flex-end;
+            font-weight: 700;
+        }
+
+        .chat-suggestions {
+            padding: 12px 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #111111;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .suggest-btn {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            font-weight: 700;
+            padding: 8px 14px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .suggest-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            display: flex;
+            background: #111111;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: transparent;
+            border: none;
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 17px;
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold-bright);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            width: 12px;
+            height: 12px;
+            background: #D4AF37;
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 999999;
+            transform: translate3d(-100px, -100px, 0);
+            transition: transform 0.08s linear, opacity 0.25s ease, background 0.25s ease;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+            opacity: 0;
+        }
+
+        .custom-cursor-glow {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(214, 175, 55, 0.45);
+            border-radius: 50%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 999998;
+            transform: translate3d(-100px, -100px, 0);
+            transition: transform 0.16s ease-out, opacity 0.25s ease, background 0.25s ease, border-color 0.25s ease, width 0.2s ease, height 0.2s ease;
+            opacity: 0;
+        }
+
+        .custom-cursor.active,
+        .custom-cursor-glow.active {
+            opacity: 1;
+        }
+
+        .custom-cursor.hover {
+            background: #FFE082;
+        }
+
+        .custom-cursor-glow.hover {
+            width: 58px;
+            height: 58px;
+            background: rgba(214, 175, 55, 0.14);
+            border-color: rgba(255, 224, 130, 0.9);
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .custom-cursor,
+            .custom-cursor-glow {
+                display: none !important;
+            }
+        }
+
+        /* Cart */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            z-index: 3000;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            max-width: 90vw;
+            height: 100%;
+            background: var(--bg-card);
+            border-left: 2px solid var(--gold);
+            z-index: 3001;
+            transform: translateX(100%);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.7);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .cart-drawer-header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .cart-drawer-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .cart-drawer-close {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 40px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(214,175,55,0.2);
+        }
+
+        .cart-item-info h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .cart-item-info span {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            color: var(--gold);
+        }
+
+        .cart-item-remove {
+            color: var(--red-bright);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .cart-drawer-footer {
+            padding: 24px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .cart-total span:last-child {
+            color: var(--gold);
+        }
+
+        .cart-checkout-btn {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--gold);
+            background: var(--red);
+            color: #fff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .cart-checkout-btn:hover {
+            background: var(--red-bright);
+            box-shadow: 0 0 20px rgba(212,175,55,0.5);
+        }
+
+        @media (max-width: 992px) {
+            .counter-container {
+                gap: 30px;
+                flex-direction: column;
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-content h1 {
+                font-size: 46px;
+            }
+            .chat-box {
+                right: 10px;
+                left: 10px;
+                width: auto;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 34px;
+                letter-spacing: 4px;
+            }
+            .hero-content p {
+                font-size: 18px;
+            }
+            .intro-section,
+            .brand-story-section,
+            footer {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="main-header">
+        <!-- Logo -->
+        <div class="luxury-logo-wrapper">
+            <a href="index.html" class="luxury-logo">
+                <svg class="logo-emblem" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,5 L85,25 L85,55 C85,75 50,95 50,95 C50,95 15,75 15,55 L15,25 Z"
+                          fill="none" stroke="#D4AF37" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M25,35 L45,45 L50,30 L55,45 L75,35 L50,65 Z"
+                          fill="url(#goldGradientRich)" />
+                    <path d="M46,40 L46,55 L56,55"
+                          fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="goldGradientRich" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF59D" />
+                            <stop offset="50%" stop-color="#D4AF37" />
+                            <stop offset="100%" stop-color="#AA7C11" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="logo-text">
+                    <span class="brand-name">LANIERE DE <span class="gold">LAN</span></span>
+                    <span class="brand-sub">HAUTE COUTURE AUTOMOTIVE</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav>
+            <a href="index.html" class="active">Trang Chủ</a>
+            <a href="gioithieu.html">Giới Thiệu</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="khuyenmai.html">Khuyến Mãi</a>
+            <a href="danhgia.html">Đánh Giá</a>
+            <a href="lienhe.html">Liên Hệ</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+            <button class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Chuyển chế độ sáng tối" title="Chế độ Sáng / Tối">
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+
+            <button class="icon-btn" onclick="toggleCart()" aria-label="Mở giỏ hàng" title="Giỏ hàng">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <div class="auth-buttons" id="auth-section">
+                <a href="dangnhap.html">Đăng Nhập</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <div id="page-content">
+        <section class="hero">
+            <video class="hero-slide active" id="heroSlide0" autoplay muted loop playsinline preload="auto">
+                <source src="images/videoplayback.mp4" type="video/mp4">
+            </video>
+            <img class="hero-slide" id="heroSlide1" src="images/anh 6.jpg" alt="Laniere de Lan - Kiệt tác 1">
+            <img class="hero-slide" id="heroSlide2" src="images/anh8.jpg" alt="Laniere de Lan - Kiệt tác 2">
+            <img class="hero-slide" id="heroSlide3" src="images/anh 9.jpg" alt="Laniere de Lan - Kiệt tác 3">
+
+            <div class="hero-content">
+                <h1>Laniere de Lan</h1>
+                <p>Đỉnh cao chế tác - Đẳng cấp tối thượng</p>
+                <a href="khamphakiettac.html" class="btn-luxury">Khám Phá Kiệt Tác</a>
+            </div>
+        </section>
+
+        <section class="intro-section reveal">
+            <h2>Kỷ Nguyên Mới Của Sự Sang Trọng</h2>
+            <p>Laniere de Lan không chỉ chế tạo phương tiện di chuyển, chúng tôi kiến tạo phong cách sống hoàng gia. Kế thừa tinh hoa tối giản đương đại kết hợp cùng sức mạnh vô song, mỗi hành trình cùng chúng tôi là một tuyệt tác nghệ thuật.</p>
+        </section>
+
+        <section class="brand-story-section reveal">
+            <div class="story-container">
+                <span class="story-subtitle">DI SẢN & KIỆT TÁC</span>
+                <h2 class="story-title">Huyền Thoại Laniere de Lan</h2>
+                <div class="story-divider"></div>
+                <div class="story-content">
+                    <p>Được khai sinh từ niềm đam mê mãnh liệt với những đường cong khí động học và khát vọng chinh phục những đỉnh cao vật lý, <strong>Laniere de Lan</strong> không bắt đầu như một nhà phân phối xe thông thường. Chúng tôi ra đời để định nghĩa lại khái niệm về sự xa xỉ tối thượng, nơi mà công nghệ đỉnh cao hội ngộ cùng mỹ học hoàng gia.</p>
+                    <p>Mỗi cỗ xe tại Laniere de Lan là một biểu tượng cá nhân hóa dành riêng cho những người không chấp nhận sự tầm thường. Từ lớp da thủ công, đường chỉ bespoke cho đến các cấu hình động cơ mạnh mẽ, mọi chi tiết đều được tuyển chọn với tinh thần chuẩn mực tuyệt đối.</p>
+                    <p class="story-highlight">
+                        "Chúng tôi không bán những chiếc xe tăng tốc nhanh nhất. <br>
+                        Chúng tôi tạo ra đặc quyền cho những người dẫn đầu dòng chảy thời gian."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="counter-section">
+            <div class="counter-container">
+                <div class="counter-item">
+                    <span class="counter-number" data-count="148392">0</span>
+                    <span class="counter-label">Tổng Lượt Ghé Thăm</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-number" data-count="1250">0</span>
+                    <span class="counter-label">Chủ Nhân Tinh Hoa (VIP)</span>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-number" data-count="88">0</span>
+                    <span class="counter-label">Kiệt Tác Đã Bàn Giao</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Thương Hiệu</h3>
+                <ul>
+                    <li><a href="gioithieu.html">Lịch sử độc bản</a></li>
+                    <li><a href="gioithieu.html">Triết lý thiết kế</a></li>
+                    <li><a href="gioithieu.html">Đội ngũ nghệ nhân</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kiệt Tác</h3>
+                <ul>
+                    <li><a href="sanpham.html">Siêu xe thể thao</a></li>
+                    <li><a href="sanpham.html">Bộ sưu tập Bespoke</a></li>
+                    <li><a href="sanpham.html">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dịch Vụ</h3>
+                <ul>
+                    <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                    <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                    <li><a href="#">Đăng ký lái thử</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kết Nối</h3>
+                <ul>
+                    <li><a href="#">Hotline: 0908344840 LANIERE</a></li>
+                    <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                    <li><a href="#">Đại sứ thương hiệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== CART ===== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Giỏ Hàng</h3>
+            <div class="cart-drawer-close" onclick="toggleCart()">×</div>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Giỏ hàng của Quý khách đang trống.</p>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>Tổng cộng</span>
+                <span id="cartTotal">0 ₫</span>
+            </div>
+            <button class="cart-checkout-btn" onclick="checkout()">Thanh Toán</button>
+        </div>
+    </aside>
+
+    <!-- ===== CHAT ===== -->
+    <div class="chat-widget">
+        <div class="chat-trigger" onclick="toggleChat()">⚜️</div>
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <h4>Laniere Concierge</h4>
+                <div class="chat-close" onclick="toggleChat()">×</div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">Xin chào Quý khách. Tôi là Trợ lý số Laniere. Tôi có thể hỗ trợ gì cho hành trình trải nghiệm của Quý khách hôm nay?</div>
+            </div>
+            <div class="chat-suggestions">
+                <button class="suggest-btn" onclick="askPreset('Tư vấn dòng xe mới nhất')">Dòng xe mới nhất</button>
+                <button class="suggest-btn" onclick="askPreset('Liên hệ đặt lịch lái thử')">Đặt lịch lái thử</button>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Nhập lời nhắn của quý khách..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button onclick="sendMessage()">Gửi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        // ===== CART =====
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+
+        function toggleCart() {
+            document.getElementById('cartDrawer').classList.toggle('open');
+            document.getElementById('cartOverlay').classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            saveCart();
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function formatPrice(v) {
+            return v.toLocaleString('vi-VN') + ' ₫';
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            const countEl = document.getElementById('cartCount');
+            const totalEl = document.getElementById('cartTotal');
+
+            countEl.textContent = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="cart-empty">Giỏ hàng của Quý khách đang trống.</p>';
+                totalEl.textContent = '0 ₫';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, i) => {
+                total += Number(item.price) || 0;
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>${formatPrice(Number(item.price) || 0)}</span>
+                        </div>
+                        <div class="cart-item-remove" onclick="removeFromCart(${i})">×</div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatPrice(total);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng của Quý khách đang trống.');
+                return;
+            }
+            alert('Cảm ơn Quý khách! Chuyên viên Laniere sẽ liên hệ để hoàn tất đơn hàng.');
+            cart = [];
+            saveCart();
+            renderCart();
+            toggleCart();
+        }
+
+        renderCart();
+
+        // ===== THEME =====
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const mode = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+            localStorage.setItem('theme', mode);
+        }
+
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light-mode');
+        }
+
+        // ===== CUSTOM CURSOR =====
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+        const supportsCustomCursor = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        if (supportsCustomCursor && cursor && glow) {
+            let mouseX = -100, mouseY = -100, glowX = -100, glowY = -100;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursor.classList.add('active');
+                glow.classList.add('active');
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursor.classList.remove('active');
+                glow.classList.remove('active');
+            });
+
+            function animateCursor() {
+                glowX += (mouseX - glowX) * 0.18;
+                glowY += (mouseY - glowY) * 0.18;
+                const cursorScale = cursor.classList.contains('hover') ? ' scale(1.6)' : '';
+                cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)${cursorScale}`;
+                glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animateCursor);
+            }
+
+            animateCursor();
+
+            const hoverSelector = 'a, button, input, textarea, select, .suggest-btn, .chat-trigger, .icon-btn, .cart-item-remove, .cart-drawer-close';
+
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest(hoverSelector)) {
+                    cursor.classList.add('hover');
+                    glow.classList.add('hover');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest(hoverSelector)) {
+                    cursor.classList.remove('hover');
+                    glow.classList.remove('hover');
+                }
+            });
+        }
+
+        // ===== HERO SLIDESHOW =====
+        (function initHeroSlideshow() {
+            const slides = Array.from(document.querySelectorAll('.hero-slide'));
+            if (slides.length < 2) return;
+            let current = slides.findIndex(s => s.classList.contains('active'));
+            if (current === -1) current = 0;
+
+            function goToNext() {
+                const next = (current + 1) % slides.length;
+                slides[current].classList.remove('active');
+                slides[next].classList.add('active');
+                if (slides[next].tagName === 'VIDEO') {
+                    slides[next].currentTime = 0;
+                    slides[next].play().catch(() => {});
+                }
+                current = next;
+                scheduleNext();
+            }
+
+            function scheduleNext() {
+                const duration = slides[current].tagName === 'VIDEO' ? 20000 : 4000;
+                setTimeout(goToNext, duration);
+            }
+            scheduleNext();
+        })();
+
+        // ===== COUNTER =====
+        $(document).ready(function() {
+            $('.counter-number').each(function() {
+                var $this = $(this);
+                var countTo = $this.attr('data-count');
+                $({ countNum: $this.text() }).animate(
+                    { countNum: countTo },
+                    {
+                        duration: 2500,
+                        easing: 'swing',
+                        step: function() {
+                            $this.text(Math.floor(this.countNum).toLocaleString('en-US'));
+                        },
+                        complete: function() {
+                            $this.text(this.countNum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+                        }
+                    }
+                );
+            });
+        });
+
+        // ===== SCROLL =====
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        window.addEventListener('scroll', reveal);
+
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal();
+
+        // ===== CHAT =====
+        function toggleChat() {
+            document.getElementById('chatBox').classList.toggle('open');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            appendMsg(text, 'user');
+            input.value = '';
+            setTimeout(() => {
+                let reply = "Cảm ơn Quý khách. Chuyên viên tư vấn cấp cao của Laniere de Lan sẽ liên hệ lại ngay qua số điện thoại hoặc email đăng ký trong vòng 5 phút.";
+                if (text.toLowerCase().includes('xe')) {
+                    reply = "Laniere de Lan hiện sẵn có các dòng siêu xe thể thao giới hạn và SUV Bespoke. Quý khách có thể xem chi tiết tại mục 'Sản Phẩm'.";
+                }
+                appendMsg(reply, 'bot');
+            }, 1000);
+        }
+
+        function askPreset(presetText) {
+            appendMsg(presetText, 'user');
+            setTimeout(() => {
+                appendMsg("Yêu cầu '" + presetText + "' của Quý khách đã được tiếp nhận ưu tiên. Hệ thống đang kết nối tới Giám đốc phòng Trải nghiệm khách hàng.", 'bot');
+            }, 800);
+        }
+
+        function appendMsg(text, sender) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.innerText = text;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ===== AUTH =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            const authSection = document.getElementById('auth-section');
+            if (user && authSection) {
+                authSection.innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-size:18px; font-weight:700;">Chào, ${user.name}</span>
+                    <a href="#" onclick="logout()">Đăng Xuất</a>
+                `;
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
